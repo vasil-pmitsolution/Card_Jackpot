@@ -5,6 +5,11 @@ class AppColors {
   static const Color secondPrimaryColor = Colors.white;
   static const Color unfocusedColor = Color(0xFF9E9E9E);
   static const Color timerContainerColor = Color(0x33000000);
+  static const Color successColor = Colors.green;
+  static const Color faledColor = Colors.red;
+  static const Color withdrowalButtonColor = Colors.red;
+  static const Color depositButtonColor = Colors.green;
+  static const Color gameTabContainerBorderColor = Colors.yellow;
 
   static const List<List<Color>> mainCardGradient = [
     [Color(0xff4F6E8C), Color(0xFF304B7A)],

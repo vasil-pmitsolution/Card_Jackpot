@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:wintek/wintek/widgets/game_section.dart';
-import 'package:wintek/wintek/widgets/wallet_container.dart';
+import 'package:wintek/wintek/presentation/widgets/game_section.dart';
+import 'package:wintek/wintek/presentation/widgets/wallet_container.dart';
 
 // A widget that displays a stack of foreground elements including a wallet container and game tabs.
 

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/widgets/text.dart';
+import 'package:wintek/wintek/presentation/widgets/text.dart';
 
 class TimerSection extends StatefulWidget {
   const TimerSection({super.key});

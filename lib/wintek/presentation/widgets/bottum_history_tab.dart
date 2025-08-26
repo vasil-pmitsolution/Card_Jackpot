@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/widgets/history_list_section.dart';
-import 'package:wintek/wintek/widgets/text.dart';
+import 'package:wintek/constants/strings.dart';
+import 'package:wintek/wintek/presentation/widgets/history_list_section.dart';
+import 'package:wintek/wintek/presentation/widgets/text.dart';
 
 class BottumHistoryTab extends StatefulWidget {
   const BottumHistoryTab({super.key});
@@ -21,9 +22,11 @@ class _BottumHistoryTabState extends State<BottumHistoryTab> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _buildButton(0, "Game History"),
+            Expanded(child: _buildButton(0, AppStrings.historyFirstButtonName)),
             SizedBox(width: 15),
-            _buildButton(1, "My History"),
+            Expanded(
+              child: _buildButton(1, AppStrings.historySecondButtonName),
+            ),
           ],
         ),
 
@@ -52,32 +55,26 @@ class _BottumHistoryTabState extends State<BottumHistoryTab> {
             ),
           ),
         // ListView changes based on button
-        HistoryListSection(),
+        HistoryListSection(isGameHistory: selectedIndex == 0),
       ],
     );
   }
 
   Widget _buildButton(int index, String text) {
     final isSelected = selectedIndex == index;
-    return Expanded(
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 18),
-          backgroundColor: isSelected
-              ? AppColors.primaryColor
-              : Colors.grey[300],
-          foregroundColor: Colors.black,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-        onPressed: () {
-          setState(() {
-            selectedIndex = index;
-          });
-        },
-        child: AppText(text: text, fontSize: 16, fontWeight: FontWeight.w500),
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 18),
+        backgroundColor: isSelected ? AppColors.primaryColor : Colors.grey[300],
+        foregroundColor: Colors.black,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
+      onPressed: () {
+        setState(() {
+          selectedIndex = index;
+        });
+      },
+      child: AppText(text: text, fontSize: 16, fontWeight: FontWeight.w500),
     );
   }
 }

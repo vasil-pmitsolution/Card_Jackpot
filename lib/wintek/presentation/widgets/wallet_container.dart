@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
 import 'package:wintek/constants/images.dart';
-import 'package:wintek/wintek/widgets/button.dart';
-import 'package:wintek/wintek/widgets/text.dart';
+import 'package:wintek/wintek/presentation/widgets/button.dart';
+import 'package:wintek/wintek/presentation/widgets/text.dart';
 
 class WalletContainer extends StatelessWidget {
   const WalletContainer({super.key});
@@ -17,7 +17,7 @@ class WalletContainer extends StatelessWidget {
         color: AppColors.secondPrimaryColor,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(25),
+        padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 20),
         child: Column(
           children: [
             Row(
@@ -54,8 +54,9 @@ class WalletContainer extends StatelessWidget {
                 ),
                 Row(
                   children: [
+                    Image.asset(AppImages.rupeeImage),
                     AppText(
-                      text: '₹ 5000',
+                      text: '5000',
                       fontSize: 22,
                       fontWeight: FontWeight.w500,
                     ),
@@ -82,7 +83,7 @@ class WalletContainer extends StatelessWidget {
                   hasBorder: false,
                   text: 'Deposit',
                   onPressed: () {},
-                  backgroundColor: Colors.green,
+                  backgroundColor: AppColors.depositButtonColor,
                   textColor: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
@@ -98,7 +99,7 @@ class WalletContainer extends StatelessWidget {
                   hasBorder: false,
                   text: 'Withdrawal',
                   onPressed: () {},
-                  backgroundColor: Colors.red,
+                  backgroundColor: AppColors.withdrowalButtonColor,
                   textColor: Colors.white,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,

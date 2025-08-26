@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/widgets/main_card_container.dart';
+import 'package:wintek/wintek/presentation/widgets/main_card_container.dart';
 
 class MainCards extends StatelessWidget {
-  const MainCards({super.key});
+  final int selectedIndex;
+  const MainCards({super.key, required this.selectedIndex});
 
   @override
   Widget build(BuildContext context) {
@@ -12,12 +12,11 @@ class MainCards extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         childAspectRatio: 2.5,
-        crossAxisSpacing: 15,
-        mainAxisSpacing: 17,
+        crossAxisSpacing: 13,
+        mainAxisSpacing: 13,
       ),
       itemBuilder: (context, index) {
-        final color = AppColors.mainCardGradient[index];
-        return MainCardContainer(gradientColors: color, title: 'Heart Ace');
+        return MainCardContainer(index: index);
       },
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),

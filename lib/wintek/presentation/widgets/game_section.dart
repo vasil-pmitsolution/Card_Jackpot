@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/widgets/bottum_history_tab.dart';
-import 'package:wintek/wintek/widgets/card_numbers.dart';
-import 'package:wintek/wintek/widgets/main_cards.dart';
-import 'package:wintek/wintek/widgets/timer_section.dart';
+import 'package:wintek/constants/icons.dart';
+import 'package:wintek/constants/strings.dart';
+import 'package:wintek/wintek/presentation/widgets/bottum_history_tab.dart';
+import 'package:wintek/wintek/presentation/widgets/cards_section.dart';
+import 'package:wintek/wintek/presentation/widgets/timer_section.dart';
 
 class GameTabs extends StatefulWidget {
   const GameTabs({super.key});
@@ -16,18 +16,9 @@ class GameTabs extends StatefulWidget {
 class _GameTabsState extends State<GameTabs> {
   int selectedIndex = 0;
 
-  final List<String> tabsNames = ["Hearts", "Diamonds", "Spades", "Clubs"];
-  final List<IconData> tabIcons = [
-    Icons.favorite,
-    MdiIcons.cardsDiamond,
-    MdiIcons.cardsSpade,
-    MdiIcons.cardsClub,
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: 10,
       children: [
         // Tabs Container
         Container(
@@ -46,7 +37,7 @@ class _GameTabsState extends State<GameTabs> {
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(tabsNames.length, (index) {
+            children: List.generate(AppStrings.tabsNames.length, (index) {
               final isSelected = index == selectedIndex;
               return Expanded(
                 child: GestureDetector(
@@ -57,8 +48,16 @@ class _GameTabsState extends State<GameTabs> {
                     duration: Duration(milliseconds: 300),
                     padding: EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
-                      color: isSelected ? Colors.amber : Colors.transparent,
-                      borderRadius: BorderRadius.circular(12),
+                      color: isSelected
+                          ? AppColors.primaryColor
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(16),
+                      border: isSelected
+                          ? Border.all(
+                              color: AppColors.gameTabContainerBorderColor,
+                              width: 2,
+                            )
+                          : null,
                     ),
                     child: Center(
                       child: Column(
@@ -73,15 +72,15 @@ class _GameTabsState extends State<GameTabs> {
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
-                              tabIcons[index],
+                              AppICons.tabIcons[index],
                               color: isSelected
                                   ? AppColors.primaryColor
-                                  : Colors.grey[700],
+                                  : AppColors.unfocusedColor,
                             ),
                           ),
                           SizedBox(height: 10),
                           Text(
-                            tabsNames[index],
+                            AppStrings.tabsNames[index],
                             style: TextStyle(
                               fontWeight: isSelected
                                   ? FontWeight.bold
@@ -115,15 +114,24 @@ class _GameTabsState extends State<GameTabs> {
             );
           },
           child: Column(
-            spacing: 18,
             key: ValueKey(selectedIndex),
             children: [
+              // The Three minutes of the timer section for each round of card play
               TimerSection(),
-              MainCards(),
-              CardNumbers(),
-              SizedBox(),
+              SizedBox(height: 10),
+
+              // The widget includes main 4 cards and other 9 numbers of cards
+              // The widget inclues 2 other sub widgets for main cards and numbers
+              CardsSection(selectedIndex: selectedIndex),
+
+              SizedBox(height: 5),
+              //  A devider added for the supperation history and the game section
+              Divider(),
+
+              SizedBox(height: 5),
+              // This is the part of History of the game
+              // It containes Two buttons for Game History and My histroy
               BottumHistoryTab(),
-              SizedBox(height: 100),
             ],
           ),
         ),

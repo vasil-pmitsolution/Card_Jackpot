@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/widgets/numbers_card.dart';
+import 'package:wintek/wintek/presentation/widgets/numbers_card.dart';
 
 class CardNumbers extends StatelessWidget {
   const CardNumbers({super.key});
