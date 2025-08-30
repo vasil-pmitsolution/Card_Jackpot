@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
 import 'package:wintek/constants/images.dart';
 import 'package:wintek/constants/strings.dart';
-import 'package:wintek/wintek/presentation/widgets/bottum_sheet.dart';
-import 'package:wintek/wintek/presentation/widgets/text.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/bottum_sheet.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/text.dart';
 
 class MainCardContainer extends StatelessWidget {
   final int index;
@@ -17,9 +17,19 @@ class MainCardContainer extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: 15, vertical: 8),
         decoration: BoxDecoration(
-          color: Color(0xFF304B7A),
-
-          gradient: RadialGradient(radius: 1.5, colors: gradientColors),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0xff000000).withOpacity(5 / 100),
+              spreadRadius: 7,
+              blurRadius: 12,
+              offset: const Offset(0, 8),
+            ),
+          ],
+          gradient: RadialGradient(
+            radius: 1.5,
+            colors: gradientColors,
+            center: const Alignment(0.4, -0.3),
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(
@@ -36,8 +46,8 @@ class MainCardContainer extends StatelessWidget {
             AppText(
               text: cardName,
               color: Colors.white,
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
+              fontWeight: FontWeight.w600,
+              fontSize: 15,
             ),
           ],
         ),

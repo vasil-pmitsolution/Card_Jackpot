@@ -1,5 +1,5 @@
 // import 'package:flutter/material.dart';
-// import 'package:wintek/wintek/widgets/text.dart';
+// import 'package:wintek/card_jackpot/widgets/text.dart';
 
 // class AppButton extends StatelessWidget {
 //   final VoidCallback? onPressed;
@@ -65,9 +65,9 @@ class CustomElevatedButton extends StatelessWidget {
     this.icon,
     this.width,
     this.height,
-    this.borderColor = AppColors.primaryColor,
+    this.borderColor = AppColors.cardPrimaryColor,
     this.hasBorder = true,
-    this.textColor = AppColors.primaryColor,
+    this.textColor = AppColors.cardPrimaryColor,
     this.fontSize = 16,
     this.fontWeight = FontWeight.w600,
     this.elevation,

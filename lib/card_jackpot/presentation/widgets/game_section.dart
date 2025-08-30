@@ -1,20 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wintek/constants/colors.dart';
 import 'package:wintek/constants/icons.dart';
 import 'package:wintek/constants/strings.dart';
-import 'package:wintek/wintek/presentation/widgets/bottum_history_tab.dart';
-import 'package:wintek/wintek/presentation/widgets/cards_section.dart';
-import 'package:wintek/wintek/presentation/widgets/timer_section.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/bottum_history_tab.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/cards_section.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/timer_section.dart';
+import 'package:wintek/card_jackpot/providers/time/time_provider.dart';
 
-class GameTabs extends StatefulWidget {
+class GameTabs extends ConsumerStatefulWidget {
   const GameTabs({super.key});
 
   @override
-  State<GameTabs> createState() => _GameTabsState();
+  ConsumerState<GameTabs> createState() => _GameTabsState();
 }
 
-class _GameTabsState extends State<GameTabs> {
+class _GameTabsState extends ConsumerState<GameTabs> {
   int selectedIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(timerControllerProvider).start(ref, fromSeconds: 180);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +60,7 @@ class _GameTabsState extends State<GameTabs> {
                     padding: EdgeInsets.symmetric(vertical: 10),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppColors.primaryColor
+                          ? AppColors.cardPrimaryColor
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(16),
                       border: isSelected
@@ -74,8 +85,8 @@ class _GameTabsState extends State<GameTabs> {
                             child: Icon(
                               AppICons.tabIcons[index],
                               color: isSelected
-                                  ? AppColors.primaryColor
-                                  : AppColors.unfocusedColor,
+                                  ? AppColors.cardPrimaryColor
+                                  : AppColors.cardUnfocusedColor,
                             ),
                           ),
                           SizedBox(height: 10),

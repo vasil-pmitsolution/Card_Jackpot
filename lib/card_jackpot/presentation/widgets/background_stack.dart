@@ -14,7 +14,10 @@ class BackgroundStack extends StatelessWidget {
     double screenHeight = MediaQuery.of(context).size.height;
     return Column(
       children: [
-        Container(color: AppColors.primaryColor, height: screenHeight * 0.33),
+        Container(
+          color: AppColors.cardPrimaryColor,
+          height: screenHeight * 0.33,
+        ),
         // Container(color: AppColors.secondPrimaryColor),
       ],
     );

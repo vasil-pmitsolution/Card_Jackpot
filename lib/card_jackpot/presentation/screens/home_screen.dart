@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:wintek/wintek/presentation/widgets/background_stack.dart';
-import 'package:wintek/wintek/presentation/widgets/foreground_stack.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/background_stack.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/foreground_stack.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:wintek/wintek/presentation/widgets/main_card_container.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/main_card_container.dart';
 
 class MainCards extends StatelessWidget {
   final int selectedIndex;

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/presentation/widgets/numbers_card.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/numbers_card.dart';
 
 class CardNumbers extends StatelessWidget {
   const CardNumbers({super.key});
@@ -11,7 +11,7 @@ class CardNumbers extends StatelessWidget {
       width: MediaQuery.of(context).size.width,
       padding: const EdgeInsets.symmetric(vertical: 9),
       decoration: BoxDecoration(
-        color: AppColors.primaryColor,
+        color: AppColors.cardPrimaryColor,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(

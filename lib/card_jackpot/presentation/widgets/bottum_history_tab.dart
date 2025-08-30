@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
 import 'package:wintek/constants/strings.dart';
-import 'package:wintek/wintek/presentation/widgets/history_list_section.dart';
-import 'package:wintek/wintek/presentation/widgets/text.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/history_list_section.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/text.dart';
 
 class BottumHistoryTab extends StatefulWidget {
   const BottumHistoryTab({super.key});
@@ -36,7 +36,7 @@ class _BottumHistoryTabState extends State<BottumHistoryTab> {
             padding: EdgeInsets.symmetric(vertical: 15, horizontal: 40),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
-              color: AppColors.primaryColor,
+              color: AppColors.cardPrimaryColor,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -65,7 +65,9 @@ class _BottumHistoryTabState extends State<BottumHistoryTab> {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 18),
-        backgroundColor: isSelected ? AppColors.primaryColor : Colors.grey[300],
+        backgroundColor: isSelected
+            ? AppColors.cardPrimaryColor
+            : Colors.grey[300],
         foregroundColor: Colors.black,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),

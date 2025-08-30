@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/presentation/widgets/text.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/text.dart';
 
 class SelectContainer extends StatelessWidget {
   final int index;
@@ -24,13 +24,13 @@ class SelectContainer extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 8),
         decoration: BoxDecoration(
           color: index == selectedIndex
-              ? AppColors.primaryColor
+              ? AppColors.cardPrimaryColor
               : const Color(0xffF5F5F5),
         ),
         child: AppText(
           text: value,
-          fontSize: 19,
-          color: index != selectedIndex ? AppColors.unfocusedColor : null,
+          fontSize: 16,
+          color: index != selectedIndex ? AppColors.cardUnfocusedColor : null,
         ),
       ),
     );

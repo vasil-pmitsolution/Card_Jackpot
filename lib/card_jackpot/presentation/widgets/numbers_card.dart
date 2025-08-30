@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:wintek/constants/colors.dart';
-import 'package:wintek/wintek/presentation/widgets/bottum_sheet.dart';
-import 'package:wintek/wintek/presentation/widgets/text.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/bottum_sheet.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/text.dart';
 
 class NumbersCard extends StatelessWidget {
   final int index;

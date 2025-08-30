@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:wintek/constants/colors.dart';
 import 'package:wintek/constants/strings.dart';
-import 'package:wintek/wintek/presentation/widgets/selection_container.dart';
-import 'package:wintek/wintek/presentation/widgets/text.dart';
-import 'package:wintek/wintek/providers/selection/selection_provider.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/selection_container.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/text.dart';
+import 'package:wintek/card_jackpot/providers/selection/selection_provider.dart';
 
 class BottumSheet extends ConsumerWidget {
   final int numberIndex;
@@ -21,7 +21,7 @@ class BottumSheet extends ConsumerWidget {
     final double width = MediaQuery.of(context).size.width;
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.secondPrimaryColor,
+        color: AppColors.cardSecondPrimaryColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: Column(
@@ -31,7 +31,7 @@ class BottumSheet extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(15),
             decoration: BoxDecoration(
-              color: AppColors.primaryColor,
+              color: AppColors.cardPrimaryColor,
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(20),
               ),
@@ -40,17 +40,17 @@ class BottumSheet extends ConsumerWidget {
               child: AppText(
                 text: isMainCard
                     ? 'SELECT ${AppStrings.mainCardTypes[numberIndex]}'
-                    : 'SELECT NUMBER ${AppStrings.mainCardTypes[numberIndex]}',
+                    : 'SELECT NUMBER $numberIndex',
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
-                color: AppColors.secondPrimaryColor,
+                color: AppColors.cardSecondPrimaryColor,
               ),
             ),
           ),
 
           // Content
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 15),
+            padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 23),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -104,11 +104,8 @@ class BottumSheet extends ConsumerWidget {
                             }
                           },
                           child: Container(
-                            color: AppColors.primaryColor,
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 2,
-                              horizontal: 15,
-                            ),
+                            color: AppColors.cardPrimaryColor,
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: const AppText(
                               text: '-',
                               fontSize: 22,
@@ -123,7 +120,7 @@ class BottumSheet extends ConsumerWidget {
                           margin: const EdgeInsets.symmetric(horizontal: 12),
                           padding: const EdgeInsets.symmetric(
                             horizontal: 40,
-                            vertical: 4,
+                            vertical: 2,
                           ),
                           decoration: BoxDecoration(
                             border: Border.all(color: Colors.grey[200]!),
@@ -141,10 +138,10 @@ class BottumSheet extends ConsumerWidget {
                             notifier.selectQuantity(selection.quantity + 1);
                           },
                           child: Container(
-                            color: AppColors.primaryColor,
+                            color: AppColors.cardPrimaryColor,
                             padding: const EdgeInsets.symmetric(
-                              vertical: 2,
-                              horizontal: 15,
+                              // vertical: 2,
+                              horizontal: 12,
                             ),
                             child: const AppText(
                               text: '+',
@@ -170,7 +167,7 @@ class BottumSheet extends ConsumerWidget {
                       selection.multiplier,
                     );
                     return Padding(
-                      padding: const EdgeInsets.only(left: 12),
+                      padding: const EdgeInsets.only(left: 13),
                       child: SelectContainer(
                         index: index,
                         selectedIndex: selectedIndex,
@@ -200,7 +197,7 @@ class BottumSheet extends ConsumerWidget {
                       text: 'BLACK',
                       fontWeight: FontWeight.w600,
                       fontSize: 16,
-                      color: AppColors.secondPrimaryColor,
+                      color: AppColors.cardSecondPrimaryColor,
                     ),
                   ),
                 ),
@@ -216,7 +213,7 @@ class BottumSheet extends ConsumerWidget {
                       text: 'TOTAL AMOUNT : ${selection.total}',
                       fontWeight: FontWeight.w600,
                       fontSize: 16,
-                      color: AppColors.secondPrimaryColor,
+                      color: AppColors.cardSecondPrimaryColor,
                     ),
                   ),
                 ),

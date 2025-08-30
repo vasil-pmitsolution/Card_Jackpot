@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:wintek/wintek/domain/selection/selection_model.dart';
+import 'package:wintek/card_jackpot/domain/selection/selection_model.dart';
 
 final selectionProvider =
     StateNotifierProvider<SelectionNotifier, SelectionModel>((ref) {

@@ -1,13 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:wintek/constants/colors.dart';
 import 'package:wintek/constants/images.dart';
-import 'package:wintek/wintek/presentation/widgets/text.dart';
+import 'package:wintek/card_jackpot/domain/timer_model.dart';
+import 'package:wintek/card_jackpot/presentation/widgets/text.dart';
 
-class MyHistoryTile extends StatelessWidget {
-  const MyHistoryTile({super.key});
+class MyHistoryTile extends ConsumerWidget {
+  final GameModel gameRound;
+
+  const MyHistoryTile({super.key, required this.gameRound});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    String dateTime = DateFormat(
+      'yyyy-MM-dd hh:mm a',
+    ).format(gameRound.dateTime).toString();
+
     return ListTile(
       leading: Row(
         spacing: 10,
@@ -22,14 +31,20 @@ class MyHistoryTile extends StatelessWidget {
         ],
       ),
       title: AppText(
-        text: "0123456",
+        text: gameRound.id,
         fontSize: 19,
         fontWeight: FontWeight.w400,
       ),
-      subtitle: AppText(
-        text: "2024-02-27 03:02 PM",
-        color: AppColors.unfocusedColor,
-        fontWeight: FontWeight.w400,
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: 5),
+          AppText(
+            text: dateTime,
+            color: AppColors.cardUnfocusedColor,
+            fontWeight: FontWeight.w400,
+          ),
+        ],
       ),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -37,12 +52,12 @@ class MyHistoryTile extends StatelessWidget {
           AppText(
             text: "success",
             fontWeight: FontWeight.w400,
-            color: AppColors.successColor,
+            color: AppColors.successTextColor,
           ),
           AppText(
             text: "+₹500",
             fontWeight: FontWeight.w500,
-            color: AppColors.successColor,
+            color: AppColors.successTextColor,
             fontSize: 17,
           ),
         ],
